@@ -5,11 +5,11 @@
 <meta name="description" content="The InputHook function creates an object which can be used to collect or intercept keyboard input." />
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
-<link href="../static/theme.css" rel="stylesheet" type="text/css" />
-<link href="../static/dark.css" rel="stylesheet" type="text/css" media="(prefers-color-scheme: dark)" id="dark_css" />
-<script src="../static/content.js" type="text/javascript"></script>
+<link href="../static/theme.css" rel="stylesheet" rel="stylesheet" />
+<link href="../static/dark.css" rel="stylesheet" rel="stylesheet" media="(prefers-color-scheme: dark)" id="dark_css" />
+<script src="../static/content.js" id="content_js"></script>
 </head>
-<body>
+<body><script>site.init();</script>
 
 <h1>InputHook</h1>
 
@@ -38,7 +38,7 @@ if (ih.Input = CtrlC)
     <p>默认情况下, 系统将 <kbd>Ctrl</kbd>+<kbd>A</kbd> 到 <kbd>Ctrl</kbd>+<kbd>Z</kbd> 映射为 ASCII 控制字符 <a href="Chr.htm">Chr(1)</a> 到 <a href="Chr.htm">Chr(26)</a>. 系统或活动窗口的键盘布局可定义其他转换. 对于键盘布局未定义修饰符位掩码的修饰符键, 转换可能会忽略. 例如, 如果使用 M 选项, <kbd>Win</kbd>+<kbd>E</kbd> 通常会转写为 "e".</p>
     <p>M 选项可能会导致某些键盘快捷键, 如 <kbd>Ctrl</kbd>+<kbd>&larr;</kbd> 在 Input 正在进行时出现异常.</p>
     <p id="option-t"><strong>T:</strong> 设置 <a href="#Timeout">Timeout</a> (例如 <code class="no-highlight">T3</code> 或 <code class="no-highlight">T2.5</code>).</p>
-    <p id="vis"><strong>V:</strong> 设置 <a href="#VisibleText">VisibleText</a> 和 <a href="#VisibleNonText">VisibleNonText</a> 为 1(true). 通常, 用户的输入被阻止(对系统隐藏). 使用此选项可将用户的击键发送到活动窗口.</p>
+    <p id="vis"><strong>V:</strong> 设置 <a href="#VisibleText">VisibleText</a> 和 <a href="#VisibleNonText">VisibleNonText</a> 为 1(true). 默认情况下, 仅文字输入会被阻止(对系统隐藏). 使用此选项可将用户的击键发送到活动窗口.</p>
     <p id="asterisk"><strong>*:</strong> 通配符. 设置 <a href="#FindAnywhere">FindAnywhere</a> 为 1(true), 允许在用户键入的任何位置找到匹配项.</p>
     <p id="E"><strong>E:</strong> 按字符代码而不是键码处理单字符结束键.  如果活动窗口的键盘布局与脚本的键盘布局不同, 则可以提供更一致的结果. 它还可以防止实际上不会产生给定结束字符的键组合结束 Input(输入); 例如, 如果 @ 是结束键, 则在美式键盘中 <kbd>Shift</kbd>+<kbd>2</kbd> 将触发它, 但 <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>2</kbd> 不会触发(在使用 <a href="#E">E 选项</a>时). 如果还使用 <a href="#option-c">C 选项</a>, 则结束字符区分大小写.</p>
   </dd>
@@ -483,7 +483,7 @@ KeyWaitCombo(Options:="")
     if !InStr(Options, "V")
         ih.VisibleNonText := false
     ih.KeyOpt("{All}", "E")  <em>; 结束</em>
-    <em>; Exclude the modifiers</em>
+    <em>; 排除修饰符</em>
     ih.KeyOpt("{LCtrl}{RCtrl}{LAlt}{RAlt}{LShift}{RShift}{LWin}{RWin}", "-E")
     ih.Start()
     ih.Wait()
@@ -551,7 +551,7 @@ ih.Wait()</pre>
     else if (ih.EndReason = "EndKey")
         msg := 'You entered "{1}" and terminated the input with {2}.'
 
-    if msg  <em>; 如果发现了EndReason, 跳过下面的部分.</em>
+    if msg  <em>; 如果发现了 EndReason, 跳过下面的部分.</em>
     {
         MsgBox Format(msg, ih.Input, ih.EndKey)
         return

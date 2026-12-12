@@ -6,11 +6,11 @@
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <title>How to Run Programs | AutoHotkey v2</title>
-<link href="../static/theme.css" rel="stylesheet" type="text/css" />
-<link href="../static/dark.css" rel="stylesheet" type="text/css" media="(prefers-color-scheme: dark)" id="dark_css" />
-<script src="../static/content.js" type="text/javascript"></script>
+<link href="../static/theme.css" rel="stylesheet" rel="stylesheet" />
+<link href="../static/dark.css" rel="stylesheet" rel="stylesheet" media="(prefers-color-scheme: dark)" id="dark_css" />
+<script src="../static/content.js" id="content_js"></script>
 </head>
-<body>
+<body><script>site.init();</script>
 <h1>如何运行程序</h1>
 <p>AutoHotkey 可以做的最简单和最有用的事情之一是允许您创建启动程序的键盘快捷键(热键).</p>
 <p>通过调用 <a href="../lib/Run.htm">Run</a> 函数启动程序, 将程序的命令行作为<a href="../Concepts.htm#parameters">参数</a><a href="../Concepts.htm#pass-parameters">传递</a>:</p>
@@ -27,36 +27,39 @@
 Run "notepad C:\Program Files\AutoHotkey\license.txt"
 </pre>
 <p class="note"><strong>注意:</strong> 本例假设 AutoHotkey 安装在默认位置, 否则将显示错误.</p>
-<p>简单, 是吧? 现在假设我们想要在写字板而不是记事本中打开文件.</p>
-<pre>Run "wordpad C:\Program Files\AutoHotkey\license.txt"</pre>
+<p>简单, 是吧? 现在假设我们想要在 Microsoft 浏览器而不是记事本中打开文件.</p>
+<pre>Run "iexplore C:\Program Files\AutoHotkey\license.txt"</pre>
 <p>运行这段代码, 看看可以从结果中了解到什么.</p>
 <p>好吧, 新代码不管用. 希望您没有立即关闭错误对话框; 错误对话框是编码过程的正常组成部分, 通常包含非常有用的信息. 这句话应该告诉我们一些事情:</p>
 <ul>
   <li>首先, 显而易见的是: 该程序无法启动.</li>
   <li>对话框显示 "Action" 和 "Params", 但是我们的整个命令行显示在 "Action" 旁边, 而 "Params" 是空的. 换句话说, Run 函数不知道程序名在哪里结束, 参数从哪里开始.</li>
-  <li>"The system cannot find the file specified(系统无法找到指定的文件)" (在英语系统上). 也许系统找不到 "wordpad", 但它真正的意思是没有 "wordpad C:\..." 这样的文件.</li>
+  <li>"The system cannot find the file specified(系统无法找到指定的文件)" (在英语系统上). 也许系统找不到 "iexplore", 但它真正的意思是没有 "iexplore C:\..." 这样的文件.</li>
 </ul>
-<p>但是记事本为什么正常? 单独运行 "notepad" 或 "wordpad" 都可以, 但原因不同. 与 notepad.exe 不同, wordpad.exe 不能通过检查 PATH 环境变量中列出的每个目录来找到. 可以通过不同的方法来定位它，这需要 Run 函数来分离程序名称和参数.</p>
+<p>但是记事本为什么正常? 单独运行 "notepad" 或 "iexplore" 都可以, 但原因不同. 与 notepad.exe 不同, iexplore.exe 不能通过检查 PATH 环境变量中列出的每个目录来找到. 可以通过不同的方法来定位它，这需要 Run 函数来分离程序名称和参数.</p>
 <p>所以在这种情况下, Run 函数需要一些帮助, 以以下任何或所有形式:</p>
 <ul>
   <li>显式地使用 ".exe" 扩展名.</li>
-  <li>显式使用 wordpad.exe 的完整路径.</li>
+  <li>显式使用 iexplore.exe 的完整路径.</li>
   <li>程序名用引号括起来.</li>
 </ul>
-<p>现在, 选择最简单的方法:</p>
-<pre>Run "wordpad.exe C:\Program Files\AutoHotkey\license.txt"</pre>
-<p>现在写字板启动, 但它显示错误: "C:\Program" wasn't found.</p>
+<p>选择最简单的方法:</p>
+<pre>Run "iexplore.exe C:\Program Files\AutoHotkey\license.txt"</pre>
+<p>The Microsoft browser now launches successfully and displays the file.</p>
+<p>However, some programs still fail to open a path containing spaces. For example, the following code would report that "C:\Program.png" was not found:</p>
+<pre>Run "mspaint C:\Program Files\AutoHotkey\UX\inc\spy.ico"</pre>
+<p>See the next section on how to handle this.</p>
 
 <h2 id="Quote_Marks_and_Spaces">引号和空格</h2>
-<p>通常, 在向程序传递命令行参数时, 如果参数中包含空格, 则需要将每个参数用引号括起来. 这对于记事本来说是不必要的, 但是记事本是一般规则的一个例外. 一种天真的解决方法可能是简单地添加更多的引号:</p>
-<pre>Run "wordpad.exe "C:\Program Files\AutoHotkey\license.txt""</pre>
+<p>通常, 在向程序传递命令行参数时, 如果参数中包含空格, 则需要将每个参数用引号括起来. 这对于 "notepad" 或 "iexplore" 来说是不必要的, 但这是一般规则的例外. 一种解决方法可能是简单地添加更多的引号:</p>
+<pre>Run "mspaint.exe "C:\Program Files\AutoHotkey\UX\inc\spy.ico""</pre>
 <p>但这行不通, 因为默认情况下, 引号是用来表示原义文本的开始和结束. 那么, 我们如何在命令行中包含一个文字引号, 而不是让它结束命令行呢?</p>
 <p><strong>方法 1:</strong> 在每个文字引号前面加上 <code class="no-highlight">`</code>(back-tick, 反引号或重音). 这被称为<a href="../misc/EscapeChar.htm">转义序列</a>. 然后引号被包含在命令行中(即传递给 Run 函数的字符串), 而反勾号, 完成了它的目的, 被省略了.</p>
-<pre>Run "wordpad.exe `"C:\Program Files\AutoHotkey\license.txt`""</pre>
+<pre>Run "mspaint.exe `"C:\Program Files\AutoHotkey\UX\inc\spy.ico`""</pre>
 <p><strong>方法 2:</strong> 将命令行括在单引号而不是双引号中.</p>
-<pre>Run 'wordpad.exe "C:\Program Files\AutoHotkey\license.txt"'</pre>
+<pre>Run 'mspaint.exe "C:\Program Files\AutoHotkey\UX\inc\spy.ico"'</pre>
 <p>当然, 在这种情况下, 文本中的任何 <em>原义</em> 单引号(或撇号) 都需要转义(<code class="no-highlight">`'</code>).</p>
-<p>编写代码的方式会影响到 Run 函数中实际使用的引号. 在上面的两个例子中, the Run 函数接收字符串 <code class="no-highlight">wordpad.exe "C:\Program Files\AutoHotkey\license.txt"</code>. Run 函数要么将其拆分为 <em>程序名</em> 和 <em>参数</em>(其他所有内容), 要么将其留给系统. 在任何一种情况下, 如何解释剩余的引号完全取决于目标程序.</p>
+<p>编写代码的方式会影响到 Run 函数中实际使用的引号. 在上面的两个例子中, the Run 函数接收字符串 <code class="no-highlight">mspaint "C:\Program Files\AutoHotkey\UX\inc\spy.ico"</code>. Run 函数要么将其拆分为 <em>程序名</em> 和 <em>参数</em>(其他所有内容), 要么将其留给系统. 在任何一种情况下, 如何解释剩余的引号完全取决于目标程序.</p>
 <p>如果引号前面有反斜杠, 许多程序将其视为参数的一部分. 例如, <code>Run 'my.exe "A\" B'</code> 可能会生成一个值为 <code class="no-highlight">A" B</code> 的参数, 而不是两个参数. 这取决于程序, 通常可以通过双反斜杠来避免, 如在 <code>Run 'my.exe "A\\" B'</code>, 通常会产生两个参数(<code class="no-highlight">A\</code> 和 <code class="no-highlight">B</code>).</p>
 <p>大多数程序将引号解释为一种切换, 在 "空格结束参数" 和 "空格包含在参数中" 之间切换模式. 换句话说, <code>Run 'my.exe "A B"'</code> 通常相当于运行 <code>Run 'my.exe A" "B'</code>. 因此, 另一种避免使用斜杠的方法是引用 <em>空格</em> 而不是整个参数, 或者在斜杠之前结束引号, 如 <code>Run 'my.exe "A"\ B'</code>.</p>
 

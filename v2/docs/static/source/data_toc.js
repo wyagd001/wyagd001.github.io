@@ -3,7 +3,6 @@
   ["常见问题(FAQ)","FAQ.htm"],
   ["更新历史","ChangeLog.htm"],
   ["v1.1 到 v2.0 的更改","v2-changes.htm"],
-  ["v1.0 到 v1.1 的更改","v1-changes.htm"],
   ["脚本展示","scripts/index.htm"],
   ["函数列表","lib/index.htm"],
   ["指南","",

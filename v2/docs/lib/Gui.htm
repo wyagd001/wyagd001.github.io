@@ -6,11 +6,11 @@
 <meta name="ahk:equiv-v1" content="lib/Gui.htm" />
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
-<link href="../static/theme.css" rel="stylesheet" type="text/css">
-<link href="../static/dark.css" rel="stylesheet" type="text/css" media="(prefers-color-scheme: dark)" id="dark_css">
-<script src="../static/content.js" type="text/javascript"></script>
+<link href="../static/theme.css" rel="stylesheet" rel="stylesheet">
+<link href="../static/dark.css" rel="stylesheet" rel="stylesheet" media="(prefers-color-scheme: dark)" id="dark_css">
+<script src="../static/content.js" id="content_js"></script>
 </head>
-<body>
+<body><script>site.init();</script>
 
 <h1>Gui 对象</h1>
 <pre class="NoIndent">class Gui extends Object</pre>
@@ -124,7 +124,7 @@ MyGui.Show()</pre>
   <dd>
     <p>类型: <a href="../Concepts.htm#strings">字符串</a></p>
     <p>如果为空或省略, 则该控件从其默认值开始. 否则, 指定以下一个或多个选项和样式, 每个选项和样式之间使用一个或多个空格或制表符分隔.</p>
-    <p>Overview:
+    <p>概述:
     <ul>
       <li><a href="#PosSize">控件的位置和大小</a></li>
       <li><a href="#Events">存储和响应用户的输入</a></li>
@@ -411,6 +411,7 @@ MyGui.Opt("+Owner")  <em>; 让 GUI 成为<a href="../Variables.htm#ScriptHwnd">�
     <ul>
       <li>如果新的父窗口总是在顶部, 而子窗口不是, <a href="../Program.htm#Installer_uiAccess">Running with UI access</a> 阻止 <code class="no-highlight">+Parent</code> 选项在现有窗口上工作.</li>
       <li>如果父窗口是外部的, <code class="no-highlight">+Parent</code> 选项可能在 GUI 创建过程中失败, 但可能在 GUI 创建后工作. 这是由于样式应用方式的不同.</li>
+      <li>Navigating into and out of the child GUI with the Tab key requires the <code class="no-highlight">+E0x00010000</code> option (WS_EX_CONTROLPARENT).</li>
     </ul>
     <p id="Resize"><strong>Resize:</strong> 此选项允许用户重新调整窗口的大小并启用标题栏上的最大化按钮. 要禁用最大化按钮, 请指定 <code class="no-highlight">+Resize -MaximizeBox</code>.</p>
     <p><strong>SysMenu</strong>(默认含有此选项): 指定 <code class="no-highlight">-SysMenu</code>(负 SysMenu) 可以删除点击窗口左上角时弹出的系统菜单和图标. 同时也删除标题栏上的最小化, 最大化和关闭按钮.</p>
@@ -673,7 +674,7 @@ MyGui.Show("w300 h200")</pre>
 
 <div class="methodShort" id="__Item">
 <h3>__Item</h3>
-<p>获取与指定<a href="#Name">名称</a>, <a href="../misc/ControlID.htm#Text">文本</a>, <a href="../misc/ControlID.htm#ClassNN">ClassNN</a> 或 <a href="../misc/ControlID.htm#HWND">HWND</a> 关联的控件.</p>
+<p>获取与指定<a href="GuiControl.htm#Name">名称</a>, <a href="../misc/ControlID.htm#Text">文本</a>, <a href="../misc/ControlID.htm#ClassNN">ClassNN</a> 或 <a href="../misc/ControlID.htm#HWND">HWND</a> 关联的控件.</p>
 <pre class="Syntax">GuiCtrlObj := MyGui[Name]
 GuiCtrlObj := MyGui.<span class="func">__Item</span>[Name]</pre>
 <p><em>GuiCtrlObj</em> 是控件的 <a href="GuiControl.htm">GuiControl 对象</a>.</p>
@@ -770,7 +771,7 @@ LaunchFile(*)
 {
     if MsgBox("Would you like to launch the file or document below?`n`n" LB.Text,, 4) = "No"
         return
-    <em>; Otherwise, try to launch it:</em>
+    <em>; 否则, 尝试启动它:</em>
     try Run(LB.Text)
     if A_LastError
         MsgBox("Could not launch the specified file. Perhaps it is not associated with anything.")

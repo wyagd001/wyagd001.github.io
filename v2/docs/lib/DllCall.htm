@@ -5,17 +5,17 @@
 <meta name="description" content="The DllCall function calls a function inside a DLL, such as a standard Windows API function." />
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
-<link href="../static/theme.css" rel="stylesheet" type="text/css" />
-<link href="../static/dark.css" rel="stylesheet" type="text/css" media="(prefers-color-scheme: dark)" id="dark_css" />
-<script src="../static/content.js" type="text/javascript"></script>
+<link href="../static/theme.css" rel="stylesheet" rel="stylesheet" />
+<link href="../static/dark.css" rel="stylesheet" rel="stylesheet" media="(prefers-color-scheme: dark)" id="dark_css" />
+<script src="../static/content.js" id="content_js"></script>
 </head>
-<body>
+<body><script>site.init();</script>
 
 <h1>DllCall</h1>
 
 <p>调用 DLL 文件中的函数, 例如标准的 Windows API 函数.</p>
 
-<pre class="Syntax">Result := <span class="func">DllCall</span>("<span class="optional">DllFile\</span>Function" <span class="optional">, Type1, Arg1, Type2, Arg2, "Cdecl ReturnType"</span>)</pre>
+<pre class="Syntax">Result := <span class="func">DllCall</span>("<span class="optional">DllFile\</span>Function" <span class="optional">, Type1, Arg1, Type2, Arg2, "CDecl ReturnType"</span>)</pre>
 <h2 id="Parameters">参数</h2>
 <dl>
 
@@ -27,7 +27,7 @@
       <p>如果使用指定的名称无法找到函数, 则自动附加 "W"(Unicode) 前缀. 例如, <code>"MessageBox"</code> 等同于 <code>"MessageBoxW"</code>.</p>
       <p>当 <em>重复 </em> 调用 DLL 时, 通过<a href="#load">预先加载此 DLL 文件</a>可以显著改善执行效率.</p>
       <p>此参数也可以仅是一个表示需调用函数的内存地址的整数. 如 <a href="#COM">COM</a> 和 <a href="CallbackCreate.htm">CallbackCreate</a> 提供的地址.</p>
-      <p>如果该参数是一个对象, 则使用该对象的 <code class="no-highlight">Ptr</code> 属性的值. 如果不存在这样的属性, 则抛出 <a href="Error.htm#PropertyError">PropertyError</a>.</p>
+      <p>如果该参数是一个对象, 则使用该对象的 Ptr 属性的值. 如果不存在这样的属性, 则抛出 <a href="Error.htm#PropertyError">PropertyError</a>.</p>
   </dd>
 
   <dt>Type1, Arg1</dt>
@@ -36,13 +36,13 @@
       <p>这样的每对数据表示需传递给函数的单个参数. 参数的个数没有限制. 关于 <em>Type</em>, 请参阅请参阅下面的<a href="#types">类型表</a>. 关于 <em>Arg</em>, 指定传递给函数的值.</p>
   </dd>
 
-  <dt>Cdecl ReturnType</dt>
+  <dt>CDecl ReturnType</dt>
   <dd>
       <p>类型: <a href="../Concepts.htm#strings">字符串</a></p>
-      <p id="cdecl">通常省略单词 <em>Cdecl</em>, 因为大多数函数使用标准调用约定而不是 "C" 调用约定(像 wsprintf 这样接受可变数目参数的函数在这点上是个例外). 注意, 不支持大多数面向对象的 C++ 函数使用的 <i>thiscall</i> 约定.</p>
-      <p>如果此参数存在, 那么单词 <em>Cdecl</em> 应该在返回值类型前列出(如果有). 在单词间使用空格或 tab 分隔. 例如: <code>"Cdecl Str"</code>.</p>
-      <p>因为在 64 位代码中不存在单独的 "C" 调用约定, 所以在 AutoHotkey 的 64 位版本中可以使用 <i>Cdecl</i> 但没有效果.</p>
-      <p><em>ReturnType</em>: 如果函数返回 32 位的有符号整型(Int), BOOL, 或没有返回值, 则 <em>ReturnType</em> 可以省略. 否则, 需要指定下面<a href="#types">类型表</a>中参数类型的其中一个. 还支持<a href="#asterisk">星号后缀</a>.</p>
+      <p id="CDecl"><span id="cdecl"></span>通常省略单词 <em>CDecl</em>, 因为大多数函数使用标准调用约定而不是 "C" 调用约定(像 wsprintf 这样接受可变数目参数的函数在这点上是个例外). 注意, 不支持大多数面向对象的 C++ 函数使用的 <em>thiscall</em> 约定.</p>
+      <p>如果此参数存在, 那么单词 <em>CDecl</em> 应该在返回值类型前列出(如果有). 在单词间使用空格或 tab 分隔. 例如: <code>"CDecl Str"</code>.</p>
+      <p>因为在 64 位代码中不存在单独的 "C" 调用约定, 所以在 AutoHotkey 的 64 位版本中可以使用 <i>CDecl</i> 但没有效果.</p>
+      <p><em>ReturnType</em>: 如果函数返回 32 位的有符号整型(Int), BOOL, 或没有返回值, 则 <em>ReturnType</em> 可以省略. 否则, 需要指定下面<a href="#types">类型表</a>中参数类型的其中一个. 还支持<a href="#asterisk">星号后缀/P</a>.</p>
   </dd>
 
 </dl>
@@ -57,21 +57,21 @@
 <th>类型</th>
 <th abbr="Descr">描述</th>
 </tr>
-<tr id="str">
-<td>Str</td>
+<tr id="Str">
+<td><span id="str"></span>Str</td>
 <td>
 <p>一个字符串, 如 <code>"Blue"</code> 或 <code>MyVar</code>, 或 <a href="../Concepts.htm#variable-references">VarRef</a>(如 <code>&amp;MyVar</code>). 如果被调用的函数修改了字符串, 并且参数是裸变量或 VarRef, 那么它的内容将被更新. 例如, 下面的调用将把 <em>MyVar</em> 的内容转换为大写字母: <code>DllCall("CharUpper", "Str", <i>MyVar</i>)</code>.</p>
-  <p>如果函数的设计存储长度大于参数的输入值(或者参数仅用于输出), 建议创建一个<a href="Buffer.htm">缓冲</a>, 使用 <a href="#ptr">Ptr</a> 类型传递, 然后使用 <a href="StrGet.htm">StrGet</a> 在函数返回后检索字符串, 如 <a href="#ExWsprintf">wsprintf 示例</a>所示.</p>
+  <p>如果函数的设计存储长度大于参数的输入值(或者参数仅用于输出), 建议创建一个<a href="Buffer.htm">缓冲</a>, 使用 <a href="#Ptr">Ptr</a> 类型传递, 然后使用 <a href="StrGet.htm">StrGet</a> 在函数返回后检索字符串, 如 <a href="#ExWsprintf">wsprintf 示例</a>所示.</p>
   <p>否则, 请在调用函数之前确保变量足够大. 这可以通过调用 <code><a href="VarSetStrCapacity.htm">VarSetStrCapacity</a>(&amp;MyVar, 123)</code> 来实现, 其中 123 是 <em>MyVar</em> 肯定能够容纳的 16 位单位(通俗地讲就是字符) 的数量. 如果变量返回时不是以空终止符结尾的, 则会显示一条错误消息, 并且由于内存可能由于缓冲溢出而损坏导致程序退出. 这通常表明变量的容量不足.</p>
-  <p><em>Str</em> 参数不能是计算结果为数字(例如 <code>i+1</code>) 这样的<a href="../Variables.htm#Expressions">表达式</a>. 如果如此, 则不会调用函数并抛出 <a href="Error.htm#TypeError">TypeError</a>.</p>
-  <p id="strp">很少使用的 <a href="#asterisk">Str*</a> 参数类型传递包含字符串地址的临时变量的地址. 如果传递了 <a href="../Concepts.htm#variable-references">VarRef</a>, 如果函数将新地址写入临时变量, 则将新字符串复制到脚本变量. 它可以用在期望 "TCHAR **" 或 "LPTSTR *" 类型参数的函数中. 但是, 如果函数分配了内存并希望调用者释放它(例如通过调用 <a href="https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-cotaskmemfree">CoTaskMemFree</a>), 则必须改用 <code class="no-highlight">Ptr*</code> 参数类型.</p>
-  <p class="note"><strong>注意:</strong> 在将字符串传递给函数时, 请注意函数所期望的字符串的 <a href="../Compat.htm#DllCall"><i>type</i>(类型).</p></td>
+  <p>Str 参数不能是计算结果为数字(例如 <code>i+1</code>) 这样的<a href="../Variables.htm#Expressions">表达式</a>. 如果如此, 则不会调用函数并抛出 <a href="Error.htm#TypeError">TypeError</a>.</p>
+  <p id="strp">很少使用的 <a href="#asterisk">Str*</a> 参数类型传递包含字符串地址的临时变量的地址. 如果传递了 <a href="../Concepts.htm#variable-references">VarRef</a>, 如果函数将新地址写入临时变量, 则将新字符串复制到脚本变量. 它可以用在期望 <code class="no-highlight">TCHAR **</code> 或 <code class="no-highlight">LPTSTR *</code> 类型参数的函数中. 但是, 如果函数分配了内存并希望调用者释放它(例如通过调用 <a href="https://learn.microsoft.com/windows/win32/api/combaseapi/nf-combaseapi-cotaskmemfree">CoTaskMemFree</a>), 则必须改用 <a href="#asterisk">Ptr*</a> 参数类型.</p>
+  <p class="note"><strong>注意:</strong> 在将字符串传递给函数时, 请注意函数所期望的字符串的 <a href="../Compat.htm#DllCall"><em>type</em>(类型).</p></td>
 </tr>
-<tr>
+<tr id="WStr">
   <td><span id="wstr"></span>WStr</td>
-  <td>由于 AutoHotkey 原生使用 UTF-16, 因此 WStr(宽字符串) 等同于 Str.</td>
+  <td>由于 AutoHotkey 原生使用 UTF-16, 因此 WStr(宽字符串) 等同于 <a href="#Str">Str</a>.</td>
 </tr>
-<tr>
+<tr id="AStr">
   <td><span id="astr"></span>AStr</td>
   <td>
     <p>AStr 导致输入值自动转换为 ANSI. 由于用于此转换的临时内存仅足够容纳转换后的输入字符串, 因此函数写入其的任何值都将被丢弃. 要接收 ANSI 字符串作为输出参数, 请遵循以下示例:</p>
@@ -83,59 +83,53 @@ str := StrGet(buf, "cp0")  <em>; 从缓冲接收 ANSI 字符串.</em>
     <p>有关等效的 Win32 类型和其他详细信息, 请参阅<a href="../Compat.htm#DllCall">二进制兼容性</a>.</p>
   </td>
 </tr>
-<tr>
+<tr id="Int64">
   <td>Int64</td>
   <td>64 位整数, 其范围是 -9223372036854775808(-0x8000000000000000) 到 9223372036854775807(0x7FFFFFFFFFFFFFFF).</td>
 </tr>
 <tr id="Int">
   <td>Int</td>
-  <td><p>32 位整数(最常用的整数类型), 其范围是 -2147483648(-0x80000000) 到 2147483647(0x7FFFFFFF). Int 有时也被称为 "Long".</p>
-    <p>在函数期望 BOOL 类型的参数中也应该使用 Int(BOOL 值应该是 1 或 0).</p>
-    <p><a href="#unsigned">无符号</a>的 Int(UInt) 也经常使用, 例如用作 DWORD.</p></td>
+  <td><p>32 位整数(最常用的整数类型), 其范围是 -2147483648(-0x80000000) 到 2147483647(0x7FFFFFFF). Int 有时也被称为 "Long". 在函数期望 BOOL 类型的参数中也应该使用 Int(BOOL 值应该是 1 或 0). <a href="#unsigned">无符号</a>的 Int(UInt) 也经常使用, 例如用作 DWORD.</p></td>
 </tr>
-<tr>
+<tr id="Short">
   <td>Short</td>
   <td>16 位整数, 其范围是 -32768(-0x8000) 到 32767(0x7FFF). <a href="#unsigned">无符号</a> Short(UShort) 能用于期望 WORD 的函数中.</td>
 </tr>
-<tr>
+<tr id="Char">
   <td>Char</td>
   <td>8 位整数, 其范围是 -128(-0x80) 到 127(0x7F). <a href="#unsigned">无符号</a> character(UChar) 能用于期望 BYTE 的函数中.</td>
 </tr>
-<tr>
+<tr id="Float">
   <td>Float</td>
   <td>32 位浮点数, 具有 6 位精度.</td>
 </tr>
-<tr>
+<tr id="Double">
   <td>Double</td>
   <td>64 位浮点数, 具有 15 位精度.</td>
 </tr>
-<tr id="ptr">
-  <td>Ptr</td>
-  <td><p><a href="../Variables.htm#PtrSize">指针大小</a>的整数, 等同于 Int 或 Int64, 具体取决于运行脚本的 exe 是 32 位还是 64 位. <i>Ptr</i> 应该用于指向数组或结构(如 RECT* 或 LPPOINT) 以及几乎所有句柄(如 HWND, HBRUSH 或 HBITMAP) 的指针. 如果参数是指向简单数值的指针( 如 LPDWORD 或 int*), 通常应该使用 * 或 P 后缀代替 "Ptr".</p>
-  <p>如果将对象传递给 Ptr 参数, 则使用该对象的 <code class="no-highlight">Ptr</code> 属性的值. 如果不存在此类属性, 则抛出 <a href="Error.htm#PropertyError">PropertyError</a>. 通常, 该对象是 <a href="Buffer.htm">Buffer</a> 对象.</p>
-  <p>如果将对象传递给 Ptr* 参数, 则在调用之前将检索对象的 <code class="no-highlight">Ptr</code> 属性值, 并将包含该值的临时变量的地址传递给函数. 函数返回后, 新值将分配回该对象的 <code class="no-highlight">Ptr</code> 属性.</p>
-  <p><i>Ptr</i> 也可以和 * 或 P 后缀一起使用; 此时它应该用在通过 LPVOID* 或类似类型输出指针的函数中.</p>
-  <p><i>UPtr</i> 也是有效的, 但有以下限制:</p>
-  <ul>
-    <li>由于 AutoHotkey 不支持无符号 64 位整数, 因此在 32 位版本中只能使用无符号整数.</li>
-    <li>对象不支持.</li>
-  </ul>
+<tr id="Ptr">
+  <td><span id="ptr"></span>Ptr</td>
+  <td><p><a href="../Variables.htm#PtrSize">指针大小</a>的整数, 等同于 <a href="#Int">Int</a> 或 <a href="#Int64">Int64</a>, 具体取决于运行脚本的 exe 是 32 位还是 64 位. Ptr 应该用于指向数组或结构(如 RECT* 或 LPPOINT) 以及几乎所有句柄(如 HWND, HBRUSH 或 HBITMAP) 的指针. 如果参数是指向简单数值的指针( 如 LPDWORD 或 int*), 通常应该使用 * 或 P 后缀代替 Ptr.</p>
+  <p>Ptr 也可以和 * 或 P 后缀一起使用; 此时它应该用在通过 LPVOID* 或类似类型输出指针的函数中.</p>
+  <p>如果将对象传递给 Ptr 参数, 则使用该对象的 Ptr 属性的值. 如果不存在此类属性, 则抛出 <a href="Error.htm#PropertyError">PropertyError</a>. 通常, 该对象是 <a href="Buffer.htm">Buffer</a> 对象.</p>
+  <p>如果将对象传递给 <a href="#asterisk">Ptr*</a> 参数, 则在调用之前将检索对象的 Ptr 属性值, 并将包含该值的临时变量的地址传递给函数. 函数返回后, 新值将分配回该对象的 Ptr 属性.</p>
+  <p><a href="#unsigned">无符号</a>指针(UPtr) 也是有效的, 但有以下限制: 1) 仅在 32 位构建中支持无符号, 因为 AutoHotkey 不支持无符号 64 位整数, 2) 不允许使用对象.</p>
   <p class="note"><strong>注意:</strong> 要传递 <strong>NULL</strong> 句柄或指针, 请传递整数 0.</p></td>
 </tr>
 <tr id="asterisk">
   <td>* 或 P<br>
     (后缀)</td>
-  <td><p>在上述任何类型上附加一个星号(星号前可选的空格), 以表示传递参数的地址而不是值本身(必须将被调用的函数设计为接受该参数). 由于此类参数的值可能会被函数修改, 每当传递一个 <a href="../Concepts.htm#variable-references">VarRef</a> 作为参数时, 变量的内容将在函数返回后被更新. 例如, 以下调用将通过地址将 MyVar 的内容传递给 MyFunction, 但还将更新 MyVar 以反映 MyFunction 对它所做的任何更改: <code>DllCall("MyDll\MyFunction", "Int*", &amp;MyVar)</code>.</p>
-    <p>通常, 星号可用于参数类型或返回类型以 "LP" 开头的函数. 最常见的示例是 LPDWORD, 它是指向 DWORD 的指针. 由于 DWORD 是 32 位无符号整数, 因此请使用 "UInt*" 或 "UIntP" 表示 LPDWORD. 星号不能用于字符串类型(如 LPTSTR), 指向结构的指针(如 LPRECT) 或数组; 对于这些, 应使用 <a href="#str">"Str"</a> 或 <a href="#ptr">"Ptr"</a>, 具体取决于您传递的是字符串, 地址或 <a href="Buffer.htm">Buffer</a>.</p>
-    <p class="note"><strong>注意:</strong> "Char*" 与 <a href="#str">"Str"</a> 不同, 因为 "Char*" 传递一个 8 位数字的地址, 而 <a href="#str">"Str"</a> 传递一系列字符的地址, 该字符可以是 16 位(Unicode) 或 8 位("AStr"), 具体取决于 AutoHotkey 的版本. 同样, "UInt*" 传递的是 32 位数字的地址, 因此如果函数期望值的数组或大于 32 位的结构, 则不应使用 "UInt*".</p>
+  <td><p>在上述任何类型上附加一个星号或字母 P(都支持可选的前空格), 以表示传递参数的地址而不是值本身(必须将被调用的函数设计为接受该参数). 由于此类参数的值可能会被函数修改, 每当传递一个 <a href="../Concepts.htm#variable-references">VarRef</a> 作为参数时, 变量的内容将在函数返回后被更新. 例如, 以下调用将通过地址将 MyVar 的内容传递给 MyFunction, 但还将更新 MyVar 以反映 MyFunction 对它所做的任何更改: <code>DllCall("MyDll\MyFunction", "Int*", &amp;MyVar)</code>.</p>
+    <p>通常, 星号或 P 后缀可用于参数类型或返回类型以 "LP" 开头的函数. 最常见的示例是 LPDWORD, 它是指向 DWORD 的指针. 由于 DWORD 是 32 位无符号整数, 因此请使用 <a href="#asterisk">UInt*</a> 或 <a href="#asterisk">UIntP</a> 表示 LPDWORD. 星号或 P 后缀不能用于字符串类型(如 LPTSTR), 指向结构的指针(如 LPRECT) 或数组; 对于这些, 应使用 <a href="#Str">Str</a> 或 <a href="#Ptr">Ptr</a>, 具体取决于您传递的是字符串, 地址或 <a href="Buffer.htm">Buffer</a>.</p>
+    <p class="note"><strong>注意:</strong> <a href="#asterisk">Char*</a> 与 <a href="#Str">Str</a> 不同, 因为 <a href="#asterisk">Char*</a> 传递一个 8 位数字的地址, 而 <a href="#Str">"Str"</a> 传递一系列字符的地址, 该字符可以是 16 位(Unicode) 或 8 位(<a href="#AStr">AStr</a>), 具体取决于 AutoHotkey 的版本. 同样, <a href="#asterisk">UInt*</a> 传递的是 32 位数字的地址, 因此如果函数期望值的数组或大于 32 位的结构, 则不应使用 "UInt*".</p>
     <p>由于 AutoHotkey 中的变量没有固定类型, 因此传递给函数的地址指向临时内存, 而不是调用者的变量.</p>
     </td>
 </tr>
 <tr id="unsigned">
   <td>U (前缀)</td>
-  <td><p>在上述任一整数类型加上字母 U 前缀, 以将其解释为无符号整数(UInt64, UInt, UShort 和 UChar). 严格来说, 这仅对返回值和<a href="#asterisk">星号变量</a>才是必需的, 因为按值传递的参数是无符号的还是有符号的(Int64 除外) 都无关紧要.</p>
-    <p>如果为无符号参数指定了负整数, 则该整数将被转换到无符号域中. 例如, 当 -1 作为 UInt 发送时, 它将被转换成 0xFFFFFFFF.</p>
-    <p>不支持函数产生的 <em>无符号</em> 64 位整数. 因此, 要使用大于或等于 0x8000000000000000 的数字, 请省略 U 前缀并将从函数接收的任何负值解释为大整数. 例如, 如果将函数设计为产生 UInt64, 则将函数产生的 -1(Int64 类型), 实际上将产生 0xFFFFFFFFFFFFFFFF.</p>
+  <td><p>在上述任一整数类型加上字母 U 前缀, 以将其解释为无符号整数(<a href="#unsigned">UInt64</a>, <a href="#unsigned">UInt</a>, <a href="#unsigned">UShort</a>, <a href="#unsigned">UChar</a> 和 <a href="#unsigned">UPtr</a>). 严格来说, 这仅对返回值和<a href="#asterisk">星号变量</a>才是必需的, 因为按值传递的参数是无符号的还是有符号的(<a href="#Int64">Int64</a> 除外) 都无关紧要.</p>
+    <p>如果为无符号参数指定了负整数, 则该整数将被转换到无符号域中. 例如, 当 -1 作为 <a href="#unsigned">UInt</a> 发送时, 它将被转换成 0xFFFFFFFF.</p>
+    <p>不支持函数产生的 <em>无符号</em> 64 位整数. 因此, 要使用大于或等于 0x8000000000000000 的数字, 请省略 U 前缀并将从函数接收的任何负值解释为大整数. 例如, 如果将函数设计为产生 <a href="#unsigned">UInt64</a>, 则将函数产生的 -1( <a href="#Int64">Int64</a> 类型), 实际上将产生 0xFFFFFFFFFFFFFFFF.</p>
     </td>
 </tr>
 <tr id="HRESULT">
@@ -153,15 +147,15 @@ str := StrGet(buf, "cp0")  <em>; 从缓冲接收 ANSI 字符串.</em>
   <li><a href="Error.htm#OSError">OSError</a>: 使用 <a href="#HRESULT">HRESULT</a> 返回类型, 函数返回一个错误值(由 <a href="https://learn.microsoft.com/windows/win32/api/winerror/nf-winerror-failed">FAILED macro</a> 定义). <code>Exception.Extra</code> 包含十六进制错误码.</li>
   <li><a href="Error.htm#TypeError">TypeError</a>: <em>[DllFile\]Function</em> 参数是一个浮点数. 需要字符串或正整数.</li>
   <li><a href="Error.htm#ValueError">ValueError</a>: <a href="#types">返回的类型</a>或指定的<a href="#types">参数的类型</a>无效.</li>
-  <li><a href="Error.htm#TypeError">TypeError</a>: 参数传递了一个意外类型的值. 例如, 将计算结果为数字的<a href="../Variables.htm#Expressions">表达式</a>传递给字符串(<a href="#str">str</a>) 参数, 将非数字字符串传递给数值参数, 或者将对象传递给 <em>非</em> <a href="#ptr">Ptr</a> 类型的参数.</li>
+  <li><a href="Error.htm#TypeError">TypeError</a>: 参数传递了一个意外类型的值. 例如, 将计算结果为数字的<a href="../Variables.htm#Expressions">表达式</a>传递给字符串(<a href="#Str">Str</a>) 参数, 将非数字字符串传递给数值参数, 或者将对象传递给 <em>非</em> <a href="#Ptr">Ptr</a> 类型的参数.</li>
   <li><a href="Error.htm">Error</a>: 无法访问或加载指定的 <em>DllFile</em>. 如果没有明确指明 <em>DllFile</em> 的路径, 则该文件必须存在于系统的 PATH 或 <a href="../Variables.htm#WorkingDir">A_WorkingDir</a> 中. 如果用户没有访问文件的权限, 或者 AutoHotkey 是 32 位而 DLL 是 64 位(反之亦然), 也都可能发生此错误.</li>
   <li><a href="Error.htm">Error</a>: 在 DLL 中找不到指定的函数.</li>
-  <li><a href="Error.htm">Error</a>: 该函数已被调用, 但由于致命异常而中止. <code>Exception.Extra</code> 包含异常代码. 例如, 0xC0000005 表示 "访问冲突". 在这种情况下, 线程将中止(如果没有使用 <a href="Try.htm">try</a> 的话), 但是仍将更新所有<a href="#asterisk">星号变量</a>. 致命异常的一个例子是取消引用无效指针(如 NULL(0)). 由于 <a href="#cdecl">Cdecl</a> 函数永远不会产生下一段中描述的错误, 因此当传递给它的参数太少时, 它可能会生成异常.</li>
-  <li><a href="Error.htm">Error</a>: 该函数已被调用, 但传递了太多或太少的参数. <code>Exception.Extra</code> 包含参数列表不正确的字节数. 如果为正, 则传递了太多的参数(或参数太大), 或者调用需要 <a href="#cdecl">CDecl</a>. 如果为负, 则传递的参数太少. 应该纠正这种情况, 以确保函数的可靠运行. 出现此错误也可能表示抛出了异常. 请注意, 由于使用 x64 调用约定, 因此 64 位版本永远不会引发此错误.</li>
+  <li><a href="Error.htm">Error</a>: 该函数已被调用, 但由于致命异常而中止. <code>Exception.Extra</code> 包含异常代码. 例如, 0xC0000005 表示 "访问冲突". 在这种情况下, 线程将中止(如果没有使用 <a href="Try.htm">Try</a> 的话), 但是仍将更新所有<a href="#asterisk">星号变量</a>. 致命异常的一个例子是取消引用无效指针(如 NULL(0)). 由于 <a href="#CDecl">CDecl</a> 函数永远不会产生下一段中描述的错误, 因此当传递给它的参数太少时, 它可能会生成异常.</li>
+  <li><a href="Error.htm">Error</a>: 该函数已被调用, 但传递了太多或太少的参数. <code>Exception.Extra</code> 包含参数列表不正确的字节数. 如果为正, 则传递了太多的参数(或参数太大), 或者调用需要 <a href="#CDecl">CDecl</a>. 如果为负, 则传递的参数太少. 应该纠正这种情况, 以确保函数的可靠运行. 出现此错误也可能表示抛出了异常. 请注意, 由于使用 x64 调用约定, 因此 64 位版本永远不会引发此错误.</li>
 </ul>
 
 <h2 id="except">原生异常和 A_LastError</h2>
-<p>尽管有内置的异常处理机制, 仍可能因使用 DllCall 使脚本崩溃. 当函数不直接生成异常但产生不适当的数据时, 如无效的指针或未终止的字符串, 可能会发生这种情况. 如果脚本向其传递了不合适的值, 如无效的指针或容量不足的 <a href="#str">"str"</a>, 则可能不是函数的错误. 当脚本指定了不适当的参数类型或返回类型时, 如声明函数产生的普通整数是<a href="#asterisk">星号变量</a>或 <a href="#str">str</a>, 脚本也可能崩溃.</p>
+<p>尽管有内置的异常处理机制, 仍可能因使用 DllCall 使脚本崩溃. 当函数不直接生成异常但产生不适当的数据时, 如无效的指针或未终止的字符串, 可能会发生这种情况. 如果脚本向其传递了不合适的值, 如无效的指针或容量不足的 <a href="#Str">Str</a>, 则可能不是函数的错误. 当脚本指定了不适当的参数类型或返回类型时, 如声明函数产生的普通整数是<a href="#asterisk">星号变量</a>或 <a href="#Str">Str</a>, 脚本也可能崩溃.</p>
 <p>内置变量 <a href="../Variables.htm#LastError">A_LastError</a> 包含操作系统的 GetLastError() 函数的结果.</p>
 
 <h2 id="load">性能</h2>
@@ -176,24 +170,24 @@ MulDivProc := DllCall("GetProcAddress", "Ptr", DllCall("GetModuleHandle", "Str",
 Loop 500
     DllCall(MulDivProc, "Int", 3, "Int", 4, "Int", 3)</pre>
 <p>如果 DllCall 的首个参数是原义的字符串如 <code>"MulDiv"</code> 并且包含了函数的 DLL 在脚本开始前已正常装载了, 或者已成功通过 <a href="_DllLoad.htm">#DllLoad</a> 加载, 那么此字符串会自动被解析为函数地址. 这种内置的优化比上面显示的示例更有效.</p>
-<p>最后, 当将字符串变量传递给不会改变字符串长度的函数时, 通过将变量按地址传递(例如 <code>StrPtr(MyVar)</code>), 而不是以 "<a href="#str">str</a>" 的形式传递, 可以提高性能(特别是当字符串很长时). 后面的例子把字符串转换成大写: <code>DllCall("CharUpper", "<strong>Ptr</strong>", StrPtr(MyVar), "Ptr")</code>.</p>
+<p>最后, 当将字符串变量传递给不会改变字符串长度的函数时, 通过将变量按地址传递(例如 <code>StrPtr(MyVar)</code>), 而不是以 "<a href="#Str">Str</a>" 的形式传递, 可以提高性能(特别是当字符串很长时). 后面的例子把字符串转换成大写: <code>DllCall("CharUpper", "<strong>Ptr</strong>", StrPtr(MyVar), "Ptr")</code>.</p>
 
 <h2 id="struct">结构和数组</h2>
 <p>结构是内存中连续存储的 <em>成员</em>(空间) 的集合. 大多数成员倾向于是整数.</p>
 <p>接受结构(或内存块数组) 地址的函数可以通过某种方式分配内存并将内存地址传递给函数来调用. <a href="Buffer.htm">Buffer</a> 对象被推荐用于此目的. 一般使用以下步骤:</p>
 <p>1) 调用 <code>MyStruct := Buffer(123, 0)</code> 来分配一个缓冲来保存结构体的数据. 将 <code>123</code> 替换为至少与结构大小一样大的数字, 以字节为单位. 指定零作为最后一个参数是可选的; 它将所有成员初始化为二进制零, 这通常用于避免在下一步中频繁调用 NumPut.</p>
 <p>2) 如果目标函数使用结构中的初始值, 请调用 <code><a href="NumPut.htm">NumPut</a>("UInt", 123, MyStruct, 4)</code> 初始化任何不为零的成员. 将 <code>123</code> 替换为要放入目标成员的整数(或指定 <code>StrPtr(Var)</code> 来存储字符串的地址). 将 <code>4</code> 替换为目标成员的偏移量(有关 "offset" 的说明, 请参阅步骤 #4). 将 <code>"UInt"</code> 替换为适当的类型, 如果成员是指针或句柄, 则如 <code>"Ptr"</code>.</p>
-<p>3) 调用目标函数, 将 <em>MyStruct</em> 作为 Ptr 参数传递. 例如, <code>DllCall("MyDll\MyFunc", "Ptr", MyStruct)</code>. 该函数将检查和/或更改一些成员. DllCall 会自动使用缓冲的地址, 通常使用 <code>MyStruct.Ptr</code> 来检索.</p>
+<p>3) 调用目标函数, 将 <em>MyStruct</em> 作为 <a href="#Ptr">Ptr</a> 参数传递. 例如, <code>DllCall("MyDll\MyFunc", "Ptr", MyStruct)</code>. 该函数将检查和/或更改一些成员. DllCall 会自动使用缓冲的地址, 通常使用 <code>MyStruct.Ptr</code> 来检索.</p>
 <p>4) 使用 <code>MyInteger := <a href="NumGet.htm">NumGet</a>(MyStruct, 4, "UInt")</code> 从结构中检索任何所需的整数. 将 <code>4</code> 替换为结构中目标构件的偏移量. 第一个成员的偏移量始终为 0. 第二个成员的偏移量为 0 加第一个成员的大小(通常为 4). 第二个成员之后的成员是前一个成员的偏移量加上前一个成员的大小. 大多数成员 -- 如 DWORD, Int 和<a href="#Int">其他类型的 32 位整数</a> -- 的大小为 4 个字节. 将 <code>"UInt"</code> 替换为适当的类型, 例如如果成员是指针或句柄, 则替换为 <code>"Ptr"</code>.</p>
 <p>有关实际用法, 请参阅<a href="#ExStruct">结构示例</a>.</p>
 
 <h2 id="limits">已知限制</h2>
-<p>当一个变量的字符串地址(例如 <code>StrPtr(MyVar)</code>) 被传递给一个函数, 并且该函数改变了变量内容的长度时, 那么后面使用这个变量可能出现错误. 要解决此问题, 有下面几种方法: 1) 将 <em>MyVar</em> 作为 <a href="#str">"Str"</a> 参数传递, 而不是 Ptr/地址; 2) 在调用 DllCall 后, 调用 <code><a href="VarSetStrCapacity.htm#neg1">VarSetStrCapacity</a>(&amp;MyVar, -1)</code> 来更新变量的内部存储长度.</p>
+<p>当一个变量的字符串地址(例如 <code>StrPtr(MyVar)</code>) 被传递给一个函数, 并且该函数改变了变量内容的长度时, 那么后面使用这个变量可能出现错误. 要解决此问题, 有下面几种方法: 1) 将 <em>MyVar</em> 作为 <a href="#Str">"Str"</a> 参数传递, 而不是 <a href="#Ptr">Ptr</a>; 2) 在调用 DllCall 后, 调用 <code><a href="VarSetStrCapacity.htm#neg1">VarSetStrCapacity</a>(&amp;MyVar, -1)</code> 来更新变量的内部存储长度.</p>
 <p>由函数保存到变量中的任何二进制零都可以作为终止符, 防止大多数内置函数访问或更改零右边的所有数据. 但是, 这样的数据可以使用 <a href="StrPtr.htm">StrPtr</a> 检索字符串的地址, 并将其传递给其他函数, 例如 <a href="NumPut.htm">NumPut</a>, <a href="NumGet.htm">NumGet</a>, <a href="StrGet.htm">StrGet</a>, <a href="StrPut.htm">StrPut</a>, 以及 DllCall 本身进行操作.</p>
 <p>当一个字符串传递给一个返回此字符串地址的函数后, 此函数可能会在与预期不同的内存地址中返回相同的字符串. 例如在编程语言中调用 <code>CharLower(CharUpper(MyVar))</code> 将把 <em>MyVar</em> 的内容转换成小写形式, 但当使用 DllCall 进行相同操作时, 在后面的调用操作后 <em>MyVar</em> 将是小写的, 因为 CharLower 对一个内容与 <em>MyVar</em> 相同而地址不同的临时字符串进行操作:</p>
 <pre>MyVar := "ABC"
 result := DllCall("CharLower", "<strong><u>Str</u></strong>", DllCall("CharUpper", "Str", MyVar, "<strong><u>Str</u></strong>"), "Str")</pre>
-<p>要变通解决此问题, 请把上面两个带下划线的 "Str" 值修改成 Ptr. 这种情况说明了 CharUpper 的返回值为纯地址并作为整数传递给 CharLower.</p>
+<p>要变通解决此问题, 请把上面两个带下划线的 Str 值修改成 Ptr. 这种情况说明了 CharUpper 的返回值为纯地址并作为整数传递给 CharLower.</p>
 <p>处理字符串时可能遇到某些限制. 更多详情, 请参阅<a href="../Compat.htm#DllCall">二进制兼容性</a>.</p>
 
 <h2 id="COM">组件对象模型(COM)</h2>
@@ -229,7 +223,7 @@ if not DllCall("IsWindowVisible", "Ptr", WinExist("Untitled - Notepad"))  <em>; 
 <div class="ex" id="ExWsprintf">
 <p><a class="ex_number" href="#ExWsprintf"></a> 调用 API 的 wsprintf() 函数来给数字 432 加上前导零以填充到 10 个字符的长度(0000000432).</p>
 <pre>ZeroPaddedNumber := Buffer(20)  <em>; 确保缓冲足够大以便容纳新的字符串.</em>
-DllCall("wsprintf", "Ptr", ZeroPaddedNumber, "Str", "%010d", "Int", 432, "Cdecl")  <em>; 需要 Cdecl 调用约定.</em>
+DllCall("wsprintf", "Ptr", ZeroPaddedNumber, "Str", "%010d", "Int", 432, "CDecl")  <em>; 需要 CDecl 调用约定.</em>
 MsgBox StrGet(ZeroPaddedNumber)
 
 <em>; 此外, 使用 <a href="Format.htm">Format</a> 函数配合 0 标志可以达到同样的效果:</em>
@@ -344,7 +338,7 @@ SystemCursor(cmd)  <em>; cmd = "Show|Hide|Toggle|Reload"</em>
                 , "Int", 32, "Int", 32
                 , "Ptr", Buffer(32*4, 0xFF)
                 , "Ptr", Buffer(32*4, 0))
-            c[id] := {<span class="no-highlight">default</span>: h_default, blank: h_blank}
+            c[id] := {default: h_default, blank: h_blank}
         }
     }
     switch cmd

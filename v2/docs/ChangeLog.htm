@@ -1,4 +1,4 @@
-﻿	<!DOCTYPE HTML>
+﻿<!DOCTYPE HTML>
 <html lang="zh">
 <head>
 <title>变更 &amp; 新功能 | AutoHotkey v2</title>
@@ -6,14 +6,110 @@
 <meta name="ahk:equiv-v1" content="AHKL_ChangeLog.htm" />
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
-<link href="static/theme.css" rel="stylesheet" type="text/css" />
-<link href="static/dark.css" rel="stylesheet" type="text/css" media="(prefers-color-scheme: dark)" id="dark_css" />
-<script src="static/content.js" type="text/javascript"></script>
+<link href="static/theme.css" rel="stylesheet" rel="stylesheet" />
+<link href="static/dark.css" rel="stylesheet" rel="stylesheet" media="(prefers-color-scheme: dark)" id="dark_css" />
+<script src="static/content.js" id="content_js"></script>
 </head>
-<body>
+<body><script>site.init();</script>
 <h1>变更 &amp; 新功能</h1>
 <p><a href="v2-changes.htm">v1.1 到 v2.0 的更改</a>涵盖了 v1.1 和 v2.0 之间的差异.</p>
-<p>有关更改的全部技术细节, 请参阅 <a href="https://github.com/AutoHotkey/AutoHotkey/tree/alpha">GitHub</a>.</p>
+<p>有关更改的全部技术细节, 请参阅 <a href="https://github.com/AutoHotkey/AutoHotkey">GitHub</a>.</p>
+
+<h2 id="v2.0.34">2.0.34 - 2026 年 12 月 11 日</h2>
+<p>There are no functional changes to the main AutoHotkey binaries in this release.</p>
+<p>Fixed setup.exe failing on systems where ZIP folder support is disabled (since v2.0.33).</p>
+<p>Fixed UX\install-ahk2exe.ahk and UX\install-version.ahk to fall back to Expand-Archive (PowerShell 5.0+) on systems where ZIP folder support is disabled. This is expected to work by default on Windows 10 and later. Earlier OS versions are not fully supported and may require specific updates.</p>
+
+<h2 id="v2.0.33">2.0.33 - 2026 年 11 月 28 日</h2>
+<p>为减少<a href="misc/FalsePositives.htm">恶意软件误报</a>, 进行多项更改.</p>
+<p>AutoHotkey 可执行文件依赖多个 C 运行时函数, 这些函数最初被静态链接到每个文件中, 以避免需要安装额外的 Visual C++ 运行时库. 现在, AutoHotkey 改为链接通用 CRT, 该组件在 Windows 10 及更高版本中作为系统组件预安装并会更新. 对于 Windows 7, 8 和 8.1 系统, 请参阅 <a href="misc/FalsePositives.htm#crt">C 运行时库</a>.</p>
+<p class="warning"><strong>注意:</strong> Windows 7, 8 和 8.1 系统需要特定更新或额外安装.</p>
+<p>Getaddrinfo 函数现在采用静态链接，而非动态链接(此前为兼容 XP 之前的系统, 曾使用过已过时的 SDK 头文件).</p>
+<p><a href="Variables.htm#IsAdmin">A_IsAdmin</a> 现在直接检查令牌提升, 而不是打开服务控制管理器(一种与不再受支持的操作系统版本兼容的迂回方法).</p>
+<p>用于编译 AutoHotkey_setup.exe 的基础 AutoHotkey 可执行文件已移除若干功能, 以减少可能导致误报的<a href="misc/FalsePositives.htm#MITRE">风险指标</a>, 例如与键盘记录, 屏幕捕获, 网络访问, 剪贴板访问, 调试器逃避或访问令牌操作相关的功能.</p>
+
+<p><strong>其他变更:</strong></p>
+<p>修复 <code>#Include *resource</code> 不查询文件系统的问题.</p>
+<p>修复 当字符的序数值在 0xFC00 到 0xFFFF 之间时, 在正则表达式模式或待搜索字符串的开头或结尾处被错误地视为无效字符的问题[v2.0.32 引入的缺陷].</p>
+
+<h2 id="v2.0.32">2.0.32 - 2026 年 11 月 21 日</h2>
+<p>修复 Hotkey On/Off/Toggle 在 AltTab 热键上不能正常工作的问题[v2.0.13 引入的缺陷].</p>
+<p>修复 在调用 Format 时传入特定格式错误的占位符导致的未定义行为. [PR #366]</p>
+<p>修复 在字符串或模式的开始或结束处匹配具有无效 UTF-16 的正则表达式时崩溃的问题.</p>
+<p>修复 调试器客户端在未发送 <code>detach</code>/<code>stop</code> 时断开连接导致程序卡死的问题. [PR #368]</p>
+<p>修复 调试器命令 <code>source</code>在省略 <code>-e</code> 时未能在文件末尾停止的问题. [PR #368]</p>
+<p>修复 调试器会损坏 <code>property_value</code> 返回的大数值的问题.</p>
+<p>修复 热字符串 S 选项导致下一个字符被忽略的问题(例如 <code>:S*:a::b</code> 会忽略 <code>*</code>).</p>
+<p>修复 热字符串和 #Hotstring 会忽略无效选项的问题.</p>
+
+<h2 id="v2.0.31">2.0.31 - 2026 年 10 月 25 日</h2>
+<p>修复 <code>a.b[c]</code> 在 <code>a.b</code> 为方法时, 未抛出异常的问题.</p>
+<p>修复 在设置断点时, 如果任何函数具有默认表达式参数且其第一行为箭头函数, 会导致崩溃的问题. [PR #363 by FuPeiJiang]</p>
+
+<h2 id="v2.0.30">2.0.30 - 2026 年 10 月 9 日</h2>
+<p>修复 Gui.Move 在窗口有所有者时移动不正确的问题. [PR #359 by iPhilip]</p>
+<p>修复 <code>a &amp; b::AltTabMenu</code> 及类似项在激活时导致程序崩溃的问题 [v2.0.20 引入的缺陷].</p>
+
+<h2 id="v2.0.29">2.0.29 - 2026 年 10 月 3 日</h2>
+<p>修复 OnMessage 崩溃, 如果注册了超过 65536 个监视.</p>
+
+<h2 id="v2.0.28">2.0.28 - 2026 年 9 月 12 日</h2>
+<p>修复 Gui.Move 不是 DPI-scale X 或 Y.</p>
+
+<h2 id="v2.0.27">2.0.27 - 2026 年 8 月 28 日</h2>
+<p>修复 在行包含 <code>=&gt;</code> 处断点的问题, 如果直接父节点是块级元素.</p>
+<p>修复 <code>Send "{Click X Y Count}"</code> 后仅执行一次移动, 而不是 <em>Count</em> 次的问题.</p>
+<p>修复 ComObjQuery 中 IServiceProvider 接口指针泄漏的问题.</p>
+<p>修复 允许在单独的 getter 之后定义 setter 的问题.</p>
+<p>修复 由 ListView 的 Header 引发的 ContextMenu 事件的 Item 参数.</p>
+<p>修复 类声明, 使其不允许类继承自身.</p>
+
+<h2 id="v2.0.26">2.0.26 - 2026 年 5 月 4 日</h2>
+<p>修复 ControlGetItems/ControlGetChoice 在 Tab 控件中未抛出异常的问题.</p>
+<p>修复 ComObjArray().__Enum() 在失败时错误报告的问题.</p>
+<p>修复 <code>TraySetIcon("HBITMAP:" handle)</code> 缺少 * 的问题.</p>
+
+<h2 id="v2.0.25">2.0.25 - 2026 年 4 月 26 日</h2>
+<p>修复 ByRef 别名在递归调用中全局变量变为未设置的问题.</p>
+<p>修复 Hotkey() 因未正确转移控件而引发错误的问题.</p>
+
+<h2 id="v2.0.24">2.0.24 - 2026 年 4 月 19 日</h2>
+<p>修复 在包含嵌套 Gui（+Parent）的 Gui 中使用 Tab 键进行导航的问题.</p>
+<strong>UX/Dash</strong>
+<p>新增 一个 <a href="Program.htm#update">optional check for AutoHotkey updates</a>, 默认禁用. [based on UX PR #11 by kczx3]</p>
+<p>修复 在帮助文件菜单中使用方向键时出现的错误. [UX PR #24 by iPhilip]</p>
+<p>修复 install-version.ahk 使其在安装升级后删除临时的 ".staging" 目录.</p>
+<p>修复 帮助文件菜单, 使其显示在按钮上, 而不是鼠标光标处.</p>
+<p>修改 "New script" 使其会将文件添加到最近文件中.</p>
+
+<h2 id="v2.0.23">2.0.23 - 2026 年 4 月 5 日</h2>
+<p>Changed how key-up events are correlated to key-down events for the purpose of determining whether to suppress key-up. A key-down with SendLevel between 1 and 7 now only correlates with a key-up of the same level. When <code>#InputLevel 1</code> is in effect, this fixes <code>Right::Send "{Right}"</code> not suppressing key-up, <code>RShift::RAlt</code> interfering with <code>RAlt::RShift</code> and vice versa. Events with SendLevel 8 and above are still grouped with non-sent events for practical reasons.</p>
+<p>修复 <code>WinExist("A",,,"B")</code> 不会排除没有控件的窗口.</p>
+<p>修复 带有中性修饰符的自定义组合键(例如 <code>Alt &amp; Esc::</code>) [v2.0.22 引入的缺陷].</p>
+<p>修复 键-松开热键在按键同时作为前缀和后缀时无法稳定触发的问题(例如 <code>a &amp; b::</code>, <code>b &amp; a::</code> 和 <code>a up::</code>).</p>
+<p>Fixed 计时器在超时开始但窗口显示之前中断 MsgBox 的问题, 例如在 <code>MsgBox(1,,"T1")</code> 之前使用 <code>SetTimer(MsgBox, -10)</code>.</p>
+
+<h2 id="v2.0.22">2.0.22 - 2026 年 3 月 22 日</h2>
+<p>Removed the undocumented effect that a hotkey with the &lt;/&gt; prefix had on the corresponding modifier key; e.g. <code>&lt;^a::</code> causing <code>LCtrl::</code> to fire on release, inconsistent with the <a href="KeyList.htm#modifier">documentation</a>. Always firing on press provides greater consistency and flexibility. The modifier key itself was suppressed since v2.0.20. Neutral modifiers such as <code>Ctrl::</code> always fire on release, and similar behaviour can be implemented with <a href="Variables.htm#PriorKey">A_PriorKey</a> and <code>~LCtrl up::</code>.</p>
+<p>将错误对话框的加载库从 riched20.dll 更改为 msftedit.dll, 以解决以下问题:</p>
+<ul>
+  <li>在通过 UI 自动化工具进行检查时会出现挂起现象.</li>
+  <li>当错误消息包含某些字符集(例如表情符号, 中文或阿拉伯文) 时, 会出现字符损坏和字体不一致的情况.</li>
+</ul>
+<p>修复 当处于 Try/Catch 状态时, __Delete 内部的错误将被抑制.</p>
+<p>修复 CallbackCreate 验证 ParamCount.</p>
+<p>修复 detection of <code>DllCall(... "str",&amp;var:={} ...)</code> as an error.</p>
+<p>修复 即使将 CapsLock 用作前缀键, 也会抑制 <code>CapsLock::</code>.</p>
+<p>修复 中性 Ctrl/Alt/Shift 热键不再抑制该键的问题 [v2.0.20 引入的缺陷].</p>
+<p>修复 当启用按键释放变体但被 #HotIf 禁用时, 中性 Ctrl/Alt/Shift 热键的释放触发行为.</p>
+<p>修复 <code>CapsLock &amp; 1::</code> to revert CapsLock state even if another prefix key is pressed before CapsLock is released.</p>
+<p>修复 L/R modifier key-up not being suppressed in some cases where key-down was suppressed.</p>
+<p>修复 L/R modifier key-up to be passed through if <code class="no-highlight">~</code> is used even if key-down was suppressed.</p>
+<p>修复 L/R modifier hotkeys to fire on press even if the corresponding neutral modifier is present; e.g. <code>LCtrl::</code> with <code>Ctrl::</code>.</p>
+<p>修复 未引号包裹的续行部分中带有尾随空格的错误情况.</p>
+<p>修复 文件流 I/O 在进程退出时, 如果未关闭文件, 刷新缓存写操作的问题.</p>
+<p>修复 在延续部分中使用 <code class="no-highlight">`;</code> 与 <code class="no-highlight">`</code>(原义转义) 和 <code class="no-highlight">C</code>(注释) 选项相关的错误.</p>
+<p>清理了键盘/鼠标钩子内的部分代码.</p>
 
 <h2 id="v2.0.21">2.0.21 - 2026 年 2 月 9 日</h2>
 <p>修复 当传入的参数为地址而非长度时 StrGet 函数会崩溃的问题 (此问题由 v2.0.20 引入).</p>
@@ -44,6 +140,7 @@
 <p>修复 当 ListView 具有 Sort 选项且在调用 Add 操作时省略了 Col1 时出现的崩溃问题.</p>
 <p>修复 未使用祖级函数静态变量的静态函数.</p>
 <p>修复 如果热键同时用作前缀且自定义组合已被禁用或带有波浪号修饰符时, 未配对的按键释放不会对该按键进行抑制的问题.</p>
+<p>修复 L/R 修饰符热键抑制, 即使相应的中性修饰符存在; 例如 <code>LCtrl::</code> 与 <code>Ctrl::</code>.</p>
 
 <h2 id="v2.0.19">2.0.19 - 2025 年 1 月 25 日</h2>
 <p>修复 RegEx 编译期间内存越界访问的问题.</p>

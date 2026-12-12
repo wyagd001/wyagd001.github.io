@@ -1,4 +1,4 @@
-﻿#Requires AutoHotkey v2.0-rc.3 32-bit
+#Requires AutoHotkey v2.0-rc.3 32-bit
 #Warn
 SetWorkingDir A_ScriptDir "\..\.."
 FileEncoding "UTF-8"
@@ -42,6 +42,7 @@ those|thought|three|through|time|to|together|too|two|under|up|us|use
 very|want|water|way|we|well|went|were|what|when|where|which|while|who
 why|will|with|word|work|world|would|write|year|you|your|was
 )"
+
 ; Here we define the pattern for what to consider a word for indexing.
 ; It looks like I was experimenting...
 ; The part that excludes common words is commented out.  Probably because
@@ -78,7 +79,7 @@ ScanFiles()
     global files_map := Map()
     global titles_map := Map()
     global titles := Map()
-
+    
     Loop Files, "*.htm", "R"
     {
         if A_LoopFilePath ~= "i)^(scripts\\|settings\.htm)"
@@ -161,13 +162,7 @@ ScanFiles()
     s .= "var SearchTitles = ["
     for i, t in stitles
         s .= Format('"{1}",', StrReplace(t, '"', '\"'))
-    s := SubStr(s,1,-1) "]`n`n"
-    
-    s .= "
-    (
-    if (window.onReceiveSearchIndex)
-        $(window.onReceiveSearchIndex); // $() for local IE8.
-    )"
+    s := SubStr(s,1,-1) "]`n"
     
     FileDelete "static\source\data_search.js"
     FileAppend s, "static\source\data_search.js"
@@ -194,6 +189,11 @@ ScanFile(filename)
         sleep 10
     }
     
+    if doc.querySelector('meta[name|="ahk:build-search-skip"]') {
+        D("skipping file by meta tag: " filename)
+        return
+    }
+    
     if doc.title = "" {
         D("skipping file with no title: " filename)
         return
@@ -217,7 +217,7 @@ ScanFile(filename)
     if titles_map.Has(h1_ := StrLower(h1))
         throw Error("Duplicate title: " h1 "`n  " files[file_index] "`n  " files[titles_map[h1_]])
     titles_map[h1_] := file_index
-
+    
     ScanText(text, words)
     
     ; Put lots of extra weight on words in headings, depending on the h-level

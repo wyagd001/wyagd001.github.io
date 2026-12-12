@@ -5,11 +5,11 @@
 <meta name="description" content="Learn details about variables, expressions, operators, built-in variables and capacity and memory of variables." />
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
-<link href="static/theme.css" rel="stylesheet" type="text/css" />
-<link href="static/dark.css" rel="stylesheet" type="text/css" media="(prefers-color-scheme: dark)" id="dark_css" />
-<script src="static/content.js" type="text/javascript"></script>
+<link href="static/theme.css" rel="stylesheet" rel="stylesheet" />
+<link href="static/dark.css" rel="stylesheet" rel="stylesheet" media="(prefers-color-scheme: dark)" id="dark_css" />
+<script src="static/content.js" id="content_js"></script>
 </head>
-<body>
+<body><script>site.init();</script>
 
 <h1>变量和表达式</h1>
 
@@ -357,11 +357,15 @@ sumfn := Sum</pre>
     <td><p><a href="Functions.htm#VariadicCall">可变参数函数调用</a>. <em>Params</em> 是一个可枚举的对象(具有 <a href="Objects.htm#__Enum">__Enum</a> 方法的对象), 例如包含参数值的<a href="lib/Array.htm">数组</a>.</p></td>
   </tr>
   <tr id="square-brackets">
-    <td class="center"><strong>x[y]<br>[a, b, c]</strong></td>
+    <td class="center"><strong>x[y]<br>x.p[y]<br>[a, b, c]</strong></td>
     <td>
       <p><strong>项目访问</strong>. 使用参数 <em>y</em>(或代替 <em>y</em> 的多个参数) 获取或设置对象 <em>x</em> 的 <a href="Objects.htm#__Item">__Item</a> 属性(或默认属性). 这通常对应于集合中的数组元素或项目, 其中 <em>y</em> 是项目的索引或键. 项目可以在右方括号后使用任何<a href="#AssignOp">赋值运算符</a>来赋值. 例如, <code>x[y] := z</code>.</p>
+      <p><strong>参数化项目访问</strong>. 通过参数 <em>y</em>(或在 <em>y</em> 的位置使用多个参数), 获取或设置对象 <em>x</em> 中名为 <em>p</em> 的属性. <em>p</em> 是一个文本属性名称, 但也可以使用<a href="#deref">名称替换</a>. 属性可以通过在括号闭合后立即使用任何<a href="#AssignOp">赋值运算符</a>来赋值. 例如, <code>x.p[y] := z</code>.</p>
+      <p>如果该属性不接受任何参数, 则 AutoHotkey 实现的对象会自动计算无参数的属性, 然后对结果执行项访问操作, 类似于 <code>(x.p)[y]</code> 或 <code>x.p.__Item[y]</code>. 对于 COM 对象或使用<a href="Objects.htm#Meta_Functions">元函数</a>时, 行为可能有所不同.</p>
+      <p>空括号将被解释为项访问, 即使它跟在属性访问之后. 例如, <code>x.p[]</code> 总是等价于 <code>(x.p)[]</code>, 并且通常与 <code>x.p.__Item</code> 具有相同的效果. 相比之下, 如果 <em>z</em> 是零长度数组时, <code>x.p[z*]</code> 等同于 <code>x.p</code>.</p>
       <p><strong>数组标识符</strong>(数组字面量). 如果左方括号前面没有值(或者一个产生值的子表达式), 它被解释为一个数组的开始. 例如, <code>[a, b, c]</code> 等同于 <code>Array(a, b, c)</code>(a, b 和 c 都是变量).</p>
       <p>有关常见用法, 请参阅<a href="Objects.htm#Usage_Simple_Arrays">数组</a>和 <a href="Objects.htm#Usage_Associative_Arrays">Map</a>(映射).</p>
+      <p><strong>上述所有内容</strong>: <em>x</em>, <em>y</em>, <em>a</em>, <em>b</em>, <em>c</em> 和 <em>z</em> 可以是一个普通变量或子表达式. 支持<a href="Functions.htm#VariadicCall">可变参数调用</a>.</p>
     </td>
   </tr>
   <tr id="curly-braces">

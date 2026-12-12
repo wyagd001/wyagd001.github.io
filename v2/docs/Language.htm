@@ -5,11 +5,11 @@
 <meta name="description" content="Learn details about the language such as comments, expressions, control flow statements, structure of a script, etc." />
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
-<link href="static/theme.css" rel="stylesheet" type="text/css" />
-<link href="static/dark.css" rel="stylesheet" type="text/css" media="(prefers-color-scheme: dark)" id="dark_css" />
-<script src="static/content.js" type="text/javascript"></script>
+<link href="static/theme.css" rel="stylesheet" rel="stylesheet" />
+<link href="static/dark.css" rel="stylesheet" rel="stylesheet" media="(prefers-color-scheme: dark)" id="dark_css" />
+<script src="static/content.js" id="content_js"></script>
 </head>
-<body>
+<body><script>site.init();</script>
 <h1>脚本语言</h1>
 <p>一个 AutoHotkey 脚本从根本上说是使用 AutoHotkey 独有的自定义语言编写的程序要遵循的指令集合. 这种语言与其他几种脚本语言有一些相似之处, 但也有其独特的优势和缺陷. 本文档描述了该语言, 并试图指出常见的缺陷.</p>
 <p class="note">有关 AutoHotkey 所使用的各种概念的更一般的解释, 请参阅<a href="Concepts.htm">概念和约定</a>.</p>
@@ -41,6 +41,7 @@
   <li><a href="#structure-of-a-script">脚本的结构</a>
   <ul>
     <li><a href="#global-code">全局代码</a></li>
+    <li><a href="#subroutines">子程序</a></li>
     <li><a href="#functions">函数</a></li>
     <li><a href="#-include">#Include</a></li>
   </ul></li>
@@ -182,9 +183,9 @@ Run("notepad.exe", , , &amp;notepadPID)
 
 <h3 id="operators-for-objects">对象的运算符</h3>
 <p>这里表达式中使用的其他符号不完全符合上面定义的任何类别, 或影响表达式其他部分的含义, 如下所述. 这些都以某种方式与 <em>对象</em> 有关. 对于每个构造所做的事情提供一个完整的解释, 需要引入更多的概念, 而这不属于本节的范围.</p>
-<p><code>Alpha.Beta</code> 通常称为 <em>成员访问</em>. <em>Alpha</em> 是一个普通变量, 可以用函数调用或其他一些返回对象的子表达式替换. 当计算时, 对象发送一个请求 "给我属性 <em>Beta</em> 的值", "在属性 <em>Beta</em> 中存储这个值" 或 "调用名为 <em>Beta</em> 的方法". 换句话说, <em>Beta</em> 是一个对对象有意义的名字; 它不是一个局部或全局变量.</p>
+<p><code>Alpha.Beta</code> 通常称为 <em>成员访问</em> 或 <em>属性访问</em>. <em>Alpha</em> 是一个普通变量, 可以用函数调用或其他一些返回对象的子表达式替换. <em>Beta</em> 是一个原义的属性名称, 其含义取决于 <em>Alpha</em> 的类型或值. 当它后面跟着赋值运算符时, 会设置该属性的值.</p>
 <p><code>Alpha.Beta()</code> 是一个 <em>方法调用</em>. <em>Alpha</em> 作为参数隐式传递, 但这通常是隐藏的, 因为每个方法定义都隐式地定义了一个名为 <code>this</code> 的参数. 括号可在特定情况下省略; 请参阅<a href="#function-call-statements">函数调用语句</a>.</p>
-<p><code>Alpha.Beta[Param]</code> 是成员访问的一种特殊形式, 其中包括了请求中的附加参数. <em>Beta</em> 只是一个简单的名称, <em>Param</em> 是一个普通的变量或子表达式, 或者是由逗号分隔的子表达式列表(与函数的参数列表中相同). 允许<a href="Functions.htm#VariadicCall">可变参数调用</a>.</p>
+<p><code>Alpha.Beta[Param]</code> 是 <em>参数化的属性访问</em> 方式. <em>Beta</em> 应为<a href="Objects.htm#Custom_Classes_property">参数化属性</a>. 通常情况下, 即使属性本身不是参数化属性, 只要其返回的值支持<a href="Objects.htm#__Item">项目访问</a>, 也可以使用此方式. <em>Beta</em> 只是一个文本属性名称, <em>Param</em> 是一个普通的变量或子表达式, 或者是由逗号分隔的子表达式列表(与函数的参数列表中相同). 允许<a href="Functions.htm#VariadicCall">可变参数调用</a>.</p>
 <p><code>Alpha.%vBeta%</code>, <code>Alpha.%vBeta%[Param]</code> 和 <code>Alpha.%vBeta%()</code> 也是成员访问, 但 <em>vBeta</em> 是一个变量或子表达式. 这允许在脚本运行时确定属性或方法的名称. 以这种方式调用方法时需要括号.</p>
 <p><code>Alpha[Index]</code> 通常调用 <code>Alpha</code> 的 <a href="Objects.htm#__Item">__Item</a> 属性, 将 <code>Index</code> 作为参数. 在这种情况下, <em>Alpha</em> 和 <em>Index</em> 都是变量, 几乎可以用任何子表达式替换. 此语法通常用于检索<a href="lib/Array.htm">数组</a>或 <a href="lib/Map.htm">Map</a> 中的元素. 对于 COM 对象, 按 ID(DISPID_VALUE) 调用 <em>默认属性</em>, 因此与显式指定 __Item 属性不同.</p>
 <p id="array-literal"><code>[A, B, C]</code> 创建一个初始内容为 A, B 和 C(本例中的所有变量) 的<a href="lib/Array.htm">数组</a>, 其中 A 是元素 1.</p>
@@ -197,8 +198,8 @@ Run("notepad.exe", , , &amp;notepadPID)
 <p>赋值(如 <code>x := y</code>), 复合赋值(如 <code>x += y</code>) 和增量/减量运算符(如 <code>++x</code> 和 <code>x--</code>).</p>
 <p class="warning"><strong>已知限制:</strong> 对于 <code>x++</code> 和 <code>x--</code>, 目前变量名和运算符之间不能有空格.</p>
 <p>函数调用(如 <code>MyFunc(Params)</code>). 但是, 一个独立的函数调用不能跟随一个左大括号 <code>{</code>(在行尾或下一行), 因为它会与函数声明混淆.</p>
-<p>方法调用(如 <code>MyObj.MyMethod()</code>).</p>
-<p>使用方括号的成员访问(如 <code>MyObj[Index]</code>), 它可能有类似于函数调用的附加作用.</p>
+<p>方法调用, 如 <code>MyObj.MyMethod()</code>.</p>
+<p>项目访问或参数化属性访问使用方括号, 例如 <code>MyObj[Index]</code> 或 <code>MyObj.Prop[Index]</code>, 这可能有类似于函数调用的副作用.</p>
 <p>三元表达式(如 <code>x? CallIfTrue() : CallIfFalse()</code>). 但是, 使用下面的规则更安全; 也就是说, 始终将表达式(或条件) 括在括号中.</p>
 <p class="warning"><strong>已知限制:</strong> 由于<a href="#function-call-statements">函数调用语句</a>的模糊性, 以变量名和空格开头的条件(还包含其他操作符) 应该用圆括号括起来. 例如, <code>(x + 1) ? y : z</code> 和 <code>x+1 ? y : z </code> 是表达式语句, 但是 <code>x + 1 ? y : z</code> 是函数调用语句.</p>
 <p class="warning"><strong>注意:</strong> 条件不能以 <code>!</code> 或任何其他表达式运算符开头, 因为它将被解释为<a href="Scripts.htm#continuation-line">延续行</a>.</p>
@@ -306,7 +307,7 @@ Loop Parse t, "`n"
 SayHello  <em>; 调用 SayHello 函数.</em></pre>
   </li>
   <li><a href="Hotkeys.htm">热键</a>或<a href="Hotstrings.htm">热字串</a>定义, 由热键或热字串和单条<a href="Concepts.htm#statement">语句</a>或代码<a href="lib/Block.htm">块</a>组成. 这种类型的函数不能直接调用, 而是在热键或热串被激活时执行. 例如:
-<pre>#w::Run "wordpad"  <em>; 按 Win-W 运行 Wordpad.</em>
+<pre>#p::Run "mspaint"  <em>; 按 Win-P 运行 mspaint.</em>
 #n::  <em>; 按 Win-N 运行 Notepad.</em>
 {
     Run "notepad"
