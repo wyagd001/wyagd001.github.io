@@ -29,12 +29,9 @@
   "Skip navigation":true,
   "Hide or show the sidebar":"显示或隐藏侧边栏",
   "Go to the homepage":"主页",
-  "en":"zh",
-  "Change the language":"更换语言",
-  "v1":true,
-  "Change the version":"更换版本",
+  "Click to change the language.":"更换语言",
+  "Click to change the version.":"更换版本",
   "Edit this document on GitHub":"在 GitHub 编辑文档",
-  "https://github.com/Lexikos/AutoHotkey_L-Docs/edit/v1/docs/":"https://github.com/wyagd001/wyagd001.github.io/edit/master/zh-cn/docs/",
   "Go back":"后退",
   "Go forward":"前进",
   "Change the font size":"更改字体大小",
@@ -42,11 +39,8 @@
   "Open this document in the default browser (requires internet connection). Middle-click to copy the link address.":"在默认浏览器中打开此文档(需要网络). 中键复制链接地址.",
   "Use the dark or light scheme":"使用暗黑或明亮主题",
   "Open the help settings":"打开设置",
-  // ALT+... shortcuts (needs uppercase)
-  "C":true,
-  "N":true,
-  "S":true,
-  // content
+  // viewer
+  "Pre-release documentation. Specifics may not be added yet and may change with future releases.":true,
   "Select code":"选择代码",
   "Download code":"下载代码",
   "Back to top":"返回顶部",

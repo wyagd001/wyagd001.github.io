@@ -15,29 +15,59 @@
 
 <p>关闭, 重启或注销系统.</p>
 
-<pre class="Syntax"><span class="func">Shutdown</span>, Flag</pre>
+<pre class="Syntax"><span class="func">Shutdown</span>, Flags</pre>
 <h2 id="Parameters">参数</h2>
 <dl>
 
-  <dt>Flag</dt>
+  <dt>Flags</dt>
   <dd>
-    <p>以下数字的组合(和):</p>
-    <ul>
-      <li>0 = 注销</li>
-      <li>1 = 关机</li>
-      <li>2 = 重启</li>
-      <li>4 = 强制</li>
-      <li>8 = 关闭电源</li>
-    </ul>
-    <p>把需要的值加在一起. 例如, 要关机并关闭电源, 标志为 9(关机 + 关闭电源 = 1 + 8 = 9). 或者, 可以使用<a href="../Variables.htm#Expressions">表达式</a>, 例如可以指定 1+8.</p>
-    <p>使用 "强制" 值(4) 来强制关闭所有打开的应用程序. 它应该仅用于紧急的情况中, 因为这样可能导致打开的应用程序数据丢失.</p>
-    <p>"关闭电源" 值(8) 表示关闭系统并关闭电源.</p>
-
+    <p>下表中数字的组合(和) 表示关机类型.</p>
+    <p>此参数可以是<a href="../Variables.htm#Expressions">表达式</a>.</p>
   </dd>
 
 </dl>
 
+<h2 id="Shutdown_Types">关机类型</h2>
+<table class="info">
+  <tr>
+    <th>数字</th>
+    <th abbr="Constant">Windows 常量</th>
+    <th abbr="Descr">描述</th>
+  </tr>
+  <tr>
+    <td>0x0 (0)</td>
+    <td>EWX_LOGOFF</td>
+    <td>关闭所有进程, 然后注销用户.</td>
+  </tr>
+  <tr>
+    <td>0x1 (1)</td>
+    <td>EWX_SHUTDOWN</td>
+    <td>关闭系统至可安全断电的状态. 所有文件缓冲区已刷新到磁盘, 所有正在运行的进程均已停止. 在 Windows XP SP1 或更高版本中, 如果系统支持关机功能, 则会自动断电.</td>
+  </tr>
+  <tr>
+    <td>0x2 (2)</td>
+    <td>EWX_REBOOT</td>
+    <td>关闭系统后重新启动系统.</td>
+  </tr>
+  <tr>
+    <td>0x4 (4)</td>
+    <td>EWX_FORCE</td>
+    <td>强制关闭所有打开的应用程序. 它应该仅用于紧急的情况中, 因为这样可能导致打开的应用程序数据丢失.</td>
+  </tr>
+  <tr>
+    <td>0x8 (8)</td>
+    <td>EWX_POWEROFF</td>
+    <td>关闭系统并关闭电源. 系统必须支持关机功能.</td>
+  </tr>
+  <tr>
+    <td>0x400000 (4194304)</td>
+    <td>EWX_HYBRID_SHUTDOWN</td>
+    <td>为快速启动做准备, 关闭系统并断开电源. 需要 Windows 8 或更高版本, 并且系统电源设置中必须启用相应的选项(如可用).</td>
+  </tr>
+</table>
+
 <h2 id="Remarks">备注</h2>
+<p>把需要的值加在一起. 例如, 要关机并关闭电源, 使用 9(1 + 8). 或者, 可以使用<a href="../Variables.htm#Expressions">表达式</a>, 例如可以指定 <code>1 + 8</code> 或 <code>0x1 | 0x8</code>.</p>
 <p>要让系统暂停或休眠, 请参阅页面底部的<a href="#Suspend">示例 #2</a>.</p>
 <p>要关闭显示器, 请参阅 <a href="PostMessage.htm#ExMonitorPower">PostMessage 示例 #1</a>.</p>
 <p>相关提示, 脚本通过 <a href="OnExit.htm">OnExit</a> 可以检测到系统正在关闭或用户正在注销.</p>
